@@ -256,3 +256,9 @@ void NDIlib_util_V210_to_P216(const NDIlib_video_frame_v2_t* p_src_v210, NDIlib_
 // allocated in p_dst.
 PROCESSINGNDILIB_API
 void NDIlib_util_P216_to_V210(const NDIlib_video_frame_v2_t* p_src_p216, NDIlib_video_frame_v2_t* p_dst_v210);
+
+// This will return the current timestamp in 100-nanosecond intervals. This kind of value can be used to add a
+// timestamp to a frame before submission to an NDI sender. This might be helpful in timing frames closer to
+// their capture from hardware rather than when they're submitted to be sent.
+PROCESSINGNDILIB_API
+int64_t NDIlib_util_get_timestamp(void);

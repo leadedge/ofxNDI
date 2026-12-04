@@ -89,6 +89,7 @@ typedef enum NDIlib_FourCC_video_type_e {
 	NDIlib_FourCC_video_type_YV12 = NDI_LIB_FOURCC('Y', 'V', '1', '2'),
 	NDIlib_FourCC_type_YV12 = NDIlib_FourCC_video_type_YV12,
 
+	// Planar 8bit 4:2:0 video format.
 	// The first buffer is an 8bpp luminance buffer.
 	// Immediately following this is a 8bpp Cb buffer.
 	// Immediately following this is a 8bpp Cr buffer.
@@ -120,6 +121,36 @@ typedef enum NDIlib_FourCC_video_type_e {
 	// Color ordering in memory is red, green, blue, 255.
 	NDIlib_FourCC_video_type_RGBX = NDI_LIB_FOURCC('R', 'G', 'B', 'X'),
 	NDIlib_FourCC_type_RGBX = NDIlib_FourCC_video_type_RGBX,
+
+	// Planar 8-bit 4:4:4 video format.
+	// The first buffer is an 8bpp luminance buffer.
+	// Immediately following this is a 8bpp Cb buffer.
+	// Immediately following this is a 8bpp Cr buffer.
+	NDIlib_FourCC_video_type_NA48 = NDI_LIB_FOURCC('N', 'A', '4', '8'),
+	NDIlib_FourCC_type_NA48 = NDIlib_FourCC_video_type_NA48,
+
+	// Planar 8-bit 4:4:4 video format.
+	// The first buffer is an 8bpp luminance buffer.
+	// Immediately following this is a 8bpp Cb buffer.
+	// Immediately following this is a 8bpp Cr buffer.
+	// Immediately following this is a 8bpp Alpha buffer.
+	NDIlib_FourCC_video_type_NB48 = NDI_LIB_FOURCC('N', 'B', '4', '8'),
+	NDIlib_FourCC_type_NB48 = NDIlib_FourCC_video_type_NB48,
+
+	// Planar 16-bit 4:4:4 video format.
+	// The first buffer is an 16bpp luminance buffer.
+	// Immediately following this is a 16bpp Cb buffer.
+	// Immediately following this is a 16bpp Cr buffer.
+	NDIlib_FourCC_video_type_NA4G = NDI_LIB_FOURCC('N', 'A', '4', 'G'),
+	NDIlib_FourCC_type_NA4G = NDIlib_FourCC_video_type_NA4G,
+
+	// Planar 16-bit 4:4:4 video format.
+	// The first buffer is an 16bpp luminance buffer.
+	// Immediately following this is a 16bpp Cb buffer.
+	// Immediately following this is a 16bpp Cr buffer.
+	// Immediately following this is a 16bpp Alpha buffer.
+	NDIlib_FourCC_video_type_NB4G = NDI_LIB_FOURCC('N', 'B', '4', 'G'),
+	NDIlib_FourCC_type_NB4G = NDIlib_FourCC_video_type_NB4G,
 
 	// Make sure this is a 32-bit enumeration.
 	NDIlib_FourCC_video_type_max = 0x7fffffff

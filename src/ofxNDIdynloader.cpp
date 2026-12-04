@@ -68,6 +68,7 @@
 	21.10.25	- Update headers to NDI version 6.2.1.0
 	13.03.26	- Update headers to NDI version 6.3.1.0
 	22.05.26	- Update headers to NDI version 6.3.2.0
+	02.12.26	- Update headers to NDI version 6.4.0.2
 
 */
 #include "ofxNDIdynloader.h"

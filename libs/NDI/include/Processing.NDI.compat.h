@@ -29,6 +29,8 @@
 
 #ifndef __cplusplus
 #include <stdbool.h>
+#else
+#include <cstddef>
 #endif
 
 #include <stdint.h>

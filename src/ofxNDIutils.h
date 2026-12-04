@@ -74,10 +74,9 @@
 
 // MessageDialog - windows only
 #if defined(TARGET_WIN32)
-
+#include <io.h> // for _access
 #include <commctrl.h>
 #pragma comment(lib, "comctl32.lib")
-
 // TaskDialog requires comctl32.dll version 6
 #ifdef _MSC_VER
 // https://learn.microsoft.com/en-us/windows/win32/controls/cookbook-overview
@@ -193,46 +192,6 @@ namespace ofxNDIutils {
 //
 #if defined(TARGET_WIN32)
 
-	//
-	// Private variables and functions
-	//
-	namespace {
-
-		// Application window
-		HWND hwndMain = NULL; // Taskdialog window to prevent multiple open
-		HWND hwndTask = NULL; // Position for TaskDialog window centre
-		POINT TDcentre = {};
-		HWND hwndTop = NULL;
-		bool bTopMost = false; // For topmost
-		int nAllowCancel = 0; // Caption 'X' for cancel
-		HICON hTaskIcon = NULL; // For custom icon
-		// For custom buttons
-		std::vector<int>TDbuttonID;
-		std::vector<std::wstring>TDbuttonTitle;
-		std::wstring wstrInstruction; // Main instruction text
-		// For edit text control
-		bool bEdit = false;
-		HWND hEdit = NULL;
-		std::string stredit;
-		#define IDC_TASK_EDIT 101
-		// For combo box control
-		bool bCombo = false;
-		HWND hCombo = NULL;
-		std::vector<std::string> comboitems;
-		int comboindex = 0;
-		#define IDC_TASK_COMBO 102
-		// For cancel button only together with custom buttons
-		#define MB_CANCEL TDCBF_CANCEL_BUTTON
-
-		// Taskdialog for MessageDialog
-		int MessageTaskDialog(HWND hWnd, const char* content, const char* caption, DWORD dwButtons, DWORD dwMilliseconds);
-
-		// TaskDialogIndirect callback to handle timer, topmost and hyperlinks
-		HRESULT TDcallbackProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam, LONG_PTR lpRefData);
-
-	}
-
-
 	// MessageBox dialog with optional timeout.
 	// The dialog closes itself if a timeout is specified.
 	int MessageDialog(const char* message, DWORD dwMilliseconds = 0);
@@ -275,6 +234,13 @@ namespace ofxNDIutils {
 	// Custom icon for MessageDialog from file
 	bool MessageDialogIcon(std::string iconfile);
 
+	// Extract a windows icon from a dll (default Shell32.dll)
+	// Refer to ExtractWindowsIcon for details
+	bool MessageDialogIcon(int iconNumber, const char* dllName = nullptr);
+
+	// Icon in the caption rather than the dialog window
+	void MessageDialogIconSmall(bool bCaption = true);
+
 	// Custom button for MessageDialog
 	void MessageDialogButton(int ID, std::wstring title);
 
@@ -285,13 +251,11 @@ namespace ofxNDIutils {
 	void MessageDialogPosition(POINT pt);
 
 	// Allow dialog cancel
-	// Adds an 'X' to the caption
-	// and allows close and cancel with :
-	//   Esc, Alt+F4 or the caption X
-	// Closing in this way returns IDCANCEL.
-	//   true  - add 'X'
-	//   false - remove 'X'
-	void MessageDialogCancel(bool bCancel);
+	// Adds or removes the system menu 'X' close button
+	void MessageDialogAllowCancel(bool bCancel = true, bool bRetain = false);
+
+	// Extract an icon from a Windows dll (default Shell32.dll) 
+	HICON ExtractWindowsIcon(int iconNumber, const char* dllName = nullptr, int width = 0, int height = 0);
 
 #endif // End MessageDialog for Windows
 

@@ -355,7 +355,6 @@ private:
 		uint32_t* p_no_sources,
 		uint32_t timeout_in_ms);
 
-
 };
 
 #endif

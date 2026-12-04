@@ -13,7 +13,7 @@
 
 #include <cstddef> // to avoid NULL definition problem
 #include "ofxNDIplatforms.h"
-#include "Processing.NDI.Lib.h" // NDI SDK
+#include "../libs/NDI/include/Processing.NDI.Lib.h" // NDI SDK
 
 #if defined(TARGET_WIN32)
 #include <windows.h>
